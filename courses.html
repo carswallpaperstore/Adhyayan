@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Adhyayan Wala | Best Admission Consultancy in Muzaffarpur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --secondary: #1f2937;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.9) 0%, rgba(234, 88, 12, 0.9) 100%), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s ease;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0,  0px); }
+            50%  { transform: translate(0, 15px); }
+            100%   { transform: translate(0, -0px); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        }
+        
+        /* Mobile Menu Styles - FIXED */
+        .mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-button.active {
+            background: #f97316;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f97316;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Fix for horizontal scroll */
+        .container {
+            max-width: 100%;
+        }
+        
+        /* Responsive fixes */
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll; /* Fix mobile performance */
+            }
+            
+            .tab-button {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .stat-card {
+                margin-bottom: 20px;
+            }
+            
+            .course-card {
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero-bg h1 {
+                font-size: 2.5rem !important;
+            }
+            
+            .hero-bg p {
+                font-size: 1.1rem !important;
+            }
+            
+            .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .grid-cols-4 {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .hero-bg h1 {
+                font-size: 2rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Header/Navigation - SAME AS HOME PAGE -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-xl mr-3">AW</div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-800">Adhyayan Wala</h1>
+                    <p class="text-xs text-gray-600">ISO 9001:2015 Certified</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-800 hover:text-orange-500 font-medium">Home</a>
+                <a href="about.html" class="text-gray-800 hover:text-orange-500 font-medium">About</a>
+                <a href="courses.html" class="text-orange-500 font-medium">Courses</a>
+                <a href="why-us.html" class="text-gray-800 hover:text-orange-500 font-medium">Why Us</a>
+                <a href="process.html" class="text-gray-800 hover:text-orange-500 font-medium">Process</a>
+                <a href="contact.html" class="text-gray-800 hover:text-orange-500 font-medium">Contact</a>
+            </nav>
+            
+            <button class="hidden md:block bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium transition duration-300">
+                <i class="fas fa-phone-alt mr-2"></i>Call Now
+            </button>
+            
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-800">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu - FIXED POSITION -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full bg-white shadow-lg z-50 p-6">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-lg mr-3">AW</div>
+                    <div>
+                        <h1 class="text-lg font-bold text-gray-800">Adhyayan Wala</h1>
+                    </div>
+                </div>
+                <button id="close-mobile-menu" class="text-gray-800">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <nav class="flex flex-col space-y-6">
+                <a href="index.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Home</a>
+                <a href="about.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">About</a>
+                <a href="courses.html" class="text-orange-500 font-medium py-2 border-b border-gray-100">Courses</a>
+                <a href="why-us.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Why Us</a>
+                <a href="process.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Process</a>
+                <a href="contact.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Contact</a>
+            </nav>
+            
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <button class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium transition duration-300 mb-4">
+                    <i class="fas fa-phone-alt mr-2"></i>Call Now
+                </button>
+                <div class="text-center text-sm text-gray-600">
+                    <p>Toll Free: 01169268248</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay -->
+        <div id="overlay" class="overlay"></div>
+    </header>
+
+    <!-- Enhanced Courses Hero Section -->
+    <section class="hero-bg min-h-[80vh] flex items-center pt-20">
+        <div class="container mx-auto px-4 py-16 text-center text-white" data-aos="fade-up">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-block bg-white text-orange-500 text-sm font-medium px-4 py-1 rounded-full mb-6 shadow-lg">
+                    <i class="fas fa-graduation-cap mr-2"></i>150+ Courses Available
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Discover Your Perfect <span class="text-yellow-300">Career Path</span></h1>
+                <p class="text-lg md:text-xl lg:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">Comprehensive admission guidance for 150+ undergraduate, postgraduate, and diploma programs across India's top institutions</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
+                    <button class="bg-white text-orange-500 hover:bg-gray-100 px-6 py-3 md:px-8 md:py-4 rounded-lg font-semibold text-base md:text-lg transition duration-300 transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-search mr-2"></i>Explore All Courses
+                    </button>
+                    <button class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-orange-500 px-6 py-3 md:px-8 md:py-4 rounded-lg font-semibold text-base md:text-lg transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-calendar-alt mr-2"></i>Book Free Counselling
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-12">
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold mb-2">5000+</div>
+                        <div class="text-xs md:text-sm">Students Placed</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold mb-2">150+</div>
+                        <div class="text-xs md:text-sm">Partner Colleges</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold mb-2">95%</div>
+                        <div class="text-xs md:text-sm">Success Rate</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold mb-2">10+</div>
+                        <div class="text-xs md:text-sm">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-university text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2">150+ Partner Colleges</h3>
+                    <p class="text-white text-opacity-90 text-sm md:text-base">We have direct tie-ups with top universities and colleges across India</p>
+                </div>
+                
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2">5000+ Successful Admissions</h3>
+                    <p class="text-white text-opacity-90 text-sm md:text-base">Students have achieved their academic dreams through our guidance</p>
+                </div>
+                
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-award text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2">ISO 9001:2015 Certified</h3>
+                    <p class="text-white text-opacity-90 text-sm md:text-base">Quality assured services with international standards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Categories Tabs -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Comprehensive Course Categories</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
+                <p class="text-base md:text-lg text-gray-600 max-w-3xl mx-auto">Explore our wide range of courses designed to match your academic aspirations and career goals. From engineering to medicine, arts to management - we have the perfect path for every student.</p>
+            </div>
+            
+            <!-- Tab Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12" data-aos="fade-up">
+                <button class="tab-button bg-white text-gray-800 px-4 py-3 md:px-6 md:py-3 rounded-lg font-medium shadow-md hover:bg-orange-500 hover:text-white transition duration-300 active" data-tab="undergraduate">
+                    <i class="fas fa-user-graduate mr-2"></i>Undergraduate Courses
+                </button>
+                <button class="tab-button bg-white text-gray-800 px-4 py-3 md:px-6 md:py-3 rounded-lg font-medium shadow-md hover:bg-orange-500 hover:text-white transition duration-300" data-tab="postgraduate">
+                    <i class="fas fa-user-tie mr-2"></i>Postgraduate Courses
+                </button>
+                <button class="tab-button bg-white text-gray-800 px-4 py-3 md:px-6 md:py-3 rounded-lg font-medium shadow-md hover:bg-orange-500 hover:text-white transition duration-300" data-tab="diploma">
+                    <i class="fas fa-certificate mr-2"></i>Diploma & Professional
+                </button>
+            </div>
+            
+            <!-- Tab Contents -->
+            <div class="tab-content active" id="undergraduate" data-aos="fade-up">
+                <h3 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-center text-gray-800">Undergraduate Programs (After 12th)</h3>
+                <p class="text-base md:text-lg text-gray-600 text-center mb-8 md:mb-12 max-w-3xl mx-auto">Build a strong foundation for your career with our comprehensive undergraduate programs. Choose from engineering, medical, arts, science, commerce, and professional courses.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <!-- UG Course Cards -->
+                    <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl relative">
+                        <div class="course-badge">4 Years</div>
+                        <div class="gradient-bg text-white p-6">
+                            <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mb-4">
+                                <i class="fas fa-laptop-code text-xl md:text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold">B.Tech (Engineering)</h3>
+                            <p class="text-white text-opacity-90 mt-2 text-sm md:text-base">Bachelor of Technology</p>
+                        </div>
+                        <div class="p-4 md:p-6">
+                            <p class="text-gray-600 mb-4 text-sm md:text-base">4-year professional engineering degree with specializations in Computer Science, Mechanical, Civil, Electrical, and Electronics Engineering.</p>
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 text-sm md:text-base">Popular Specializations:</h4>
+                                <ul class="text-xs md:text-sm text-gray-600 space-y-1">
+                                    <li>• Computer Science & Engineering</li>
+                                    <li>• Mechanical Engineering</li>
+                                    <li>• Civil Engineering</li>
+                                    <li>• Electrical & Electronics</li>
+                                    <li>• Information Technology</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col sm:flex-row justify-between items-center mt-4 md:mt-6 gap-2">
+                                <span class="text-orange-500 font-bold text-sm">Eligibility: 12th Science</span>
+                                <button class="bg-orange-500 hover:bg-orange-600 text-white px-3 py-2 md:px-4 md:py-2 rounded-lg font-medium transition duration-300 text-sm md:text-base">
+                                    Apply Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl relative">
+                        <div class="course-badge">5.5 Years</div>
+                        <div class="gradient-bg text-white p-6">
+                            <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mb-4">
+                                <i class="fas fa-stethoscope text-xl md:text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold">Medical Courses</h3>
+                            <p class="text-white text-opacity-90 mt-2 text-sm md:text-base">Healthcare & Medicine</p>
+                        </div>
+                        <div class="p-4 md:p-6">
+                            <p class="text-gray-600 mb-4 text-sm md:text-base">Professional medical degrees including MBBS, BDS, B.Pharmacy, and other paramedical courses for aspiring healthcare professionals.</p>
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 text-sm md:text-base">Available Programs:</h4>
+                                <ul class="text-xs md:text-sm text-gray-600 space-y-1">
+                                    <li>• MBBS (Bachelor of Medicine)</li>
+                                    <li>• BDS (Bachelor of Dental Surgery)</li>
+                                    <li>• B.Pharmacy</li>
+                                    <li>• B.Sc Nursing</li>
+                                    <li>• BPT (Physiotherapy)</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col sm:flex-row justify-between items-center mt-4 md:mt-6 gap-2">
+                                <span class="text-orange-500 font-bold text-sm">Eligibility: 12th Science</span>
+                                <button class="bg-orange-500 hover:bg-orange-600 text-white px-3 py-2 md:px-4 md:py-2 rounded-lg font-medium transition duration-300 text-sm md:text-base">
+                                    Apply Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl relative">
+                        <div class="course-badge">3 Years</div>
+                        <div class="gradient-bg text-white p-6">
+                            <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mb-4">
+                                <i class="fas fa-book text-xl md:text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold">Arts, Science & Commerce</h3>
+                            <p class="text-white text-opacity-90 mt-2 text-sm md:text-base">BA, B.Sc, B.Com</p>
+                        </div>
+                        <div class="p-4 md:p-6">
+                            <p class="text-gray-600 mb-4 text-sm md:text-base">3-year bachelor's degrees in Arts, Science, Commerce, and professional courses with various specializations and career opportunities.</p>
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 text-sm md:text-base">Major Programs:</h4>
+                                <ul class="text-xs md:text-sm text-gray-600 space-y-1">
+                                    <li>• B.A. (Arts - Multiple Streams)</li>
+                                    <li>• B.Sc (Science - PCM/PCB)</li>
+                                    <li>• B.Com (Commerce)</li>
+                                    <li>• BBA (Business Administration)</li>
+                                    <li>• BCA (Computer Applications)</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col sm:flex-row justify-between items-center mt-4 md:mt-6 gap-2">
+                                <span class="text-orange-500 font-bold text-sm">Eligibility: 12th Any Stream</span>
+                                <button class="bg-orange-500 hover:bg-orange-600 text-white px-3 py-2 md:px-4 md:py-2 rounded-lg font-medium transition duration-300 text-sm md:text-base">
+                                    Apply Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8 md:mt-12">
+                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 md:px-8 md:py-3 rounded-lg font-semibold text-base md:text-lg transition duration-300">
+                        View All 60+ Undergraduate Courses
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Other tab contents would follow similar structure -->
+            <!-- Postgraduate and Diploma tabs with responsive design -->
+            
+        </div>
+    </section>
+
+    <!-- Popular Courses Section -->
+    <section class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Most Popular Courses</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
+                <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">These are our most sought-after courses based on student preferences, industry demand, and placement records</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <div class="bg-gray-50 rounded-lg p-4 md:p-6 text-center border border-orange-100 hover:shadow-lg transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-orange-500 flex items-center justify-center text-white mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="text-base md:text-lg font-bold mb-2 text-gray-800">B.Tech CSE</h3>
+                    <p class="text-gray-600 text-xs md:text-sm mb-4">Computer Science Engineering</p>
+                    <div class="flex justify-center gap-1 md:gap-2 mb-4 flex-wrap">
+                        <span class="inline-block bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Most Popular</span>
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">High Placement</span>
+                    </div>
+                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-3 py-2 md:px-4 md:py-2 rounded-lg text-xs md:text-sm font-medium transition duration-300 w-full">
+                        Know More
+                    </button>
+                </div>
+                
+                <!-- Other popular course cards with similar responsive structure -->
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-20 gradient-bg">
+        <div class="container mx-auto px-4 text-center text-white" data-aos="fade-up">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-6">Ready to Start Your Educational Journey?</h2>
+            <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Get expert guidance to select the perfect course for your career goals. Book a free counseling session today!</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-orange-500 hover:bg-gray-100 px-6 py-3 md:px-8 md:py-3 rounded-lg font-semibold text-base md:text-lg transition duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-calendar-alt mr-2"></i>Book Free Counselling
+                </button>
+                <button class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-orange-500 px-6 py-3 md:px-8 md:py-3 rounded-lg font-semibold text-base md:text-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-download mr-2"></i>Download Course Brochure
+                </button>
+            </div>
+            <p class="mt-6 text-white text-opacity-80 text-sm md:text-base">Our education experts will contact you within 24 hours</p>
+        </div>
+    </section>
+
+    <!-- Footer - SAME AS HOME PAGE -->
+    <footer class="gradient-bg text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-white font-bold text-xl mr-3">AW</div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Adhyayan Wala</h2>
+                            <p class="text-sm text-orange-100">ISO 9001:2015 Certified Organization</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-lg font-semibold mb-2">Call Us Today</p>
+                    <p class="text-xl font-bold">01169268248</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-orange-300 border-opacity-30 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-orange-100">© 2025 Adhyayan Wala | ISO 9001:2015 Certified Organization</p>
+                </div>
+                
+                <div class="flex space-x-4 md:space-x-6 flex-wrap justify-center">
+                    <a href="index.html" class="text-orange-100 hover:text-white transition duration-300">Home</a>
+                    <a href="about.html" class="text-orange-100 hover:text-white transition duration-300">About</a>
+                    <a href="courses.html" class="text-white transition duration-300">Courses</a>
+                    <a href="contact.html" class="text-orange-100 hover:text-white transition duration-300">Contact</a>
+                    <a href="#" class="text-orange-100 hover:text-white transition duration-300">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/917004736082" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-green-500 flex items-center justify-center text-white shadow-lg hover:bg-green-600 transition duration-300 floating">
+            <i class="fab fa-whatsapp text-xl md:text-2xl"></i>
+        </a>
+    </div>
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Functionality - FIXED
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const overlay = document.getElementById('overlay');
+        
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMobileMenuFunc() {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        mobileMenuButton.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+        overlay.addEventListener('click', closeMobileMenuFunc);
+        
+        // Close mobile menu when clicking on a menu link
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenuFunc);
+        });
+        
+        // Tab Functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

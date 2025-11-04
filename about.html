@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Adhyayan Wala | Best Admission Consultancy in Muzaffarpur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --secondary: #1f2937;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .scroll-down {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s ease;
+        }
+        
+        .process-step {
+            position: relative;
+        }
+        
+        .process-step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .process-step:not(:last-child):after {
+                display: none;
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0,  0px); }
+            50%  { transform: translate(0, 15px); }
+            100%   { transform: translate(0, -0px); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        }
+        
+        /* Mobile Menu Styles - FIXED */
+        .mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Header/Navigation - SAME AS HOME PAGE -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-xl mr-3">AW</div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-800">Adhyayan Wala</h1>
+                    <p class="text-xs text-gray-600">ISO 9001:2015 Certified</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-800 hover:text-orange-500 font-medium">Home</a>
+                <a href="about.html" class="text-orange-500 font-medium">About</a>
+                <a href="courses.html" class="text-gray-800 hover:text-orange-500 font-medium">Courses</a>
+                <a href="why-us.html" class="text-gray-800 hover:text-orange-500 font-medium">Why Us</a>
+                <a href="process.html" class="text-gray-800 hover:text-orange-500 font-medium">Process</a>
+                <a href="contact.html" class="text-gray-800 hover:text-orange-500 font-medium">Contact</a>
+            </nav>
+            
+            <button class="hidden md:block bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium transition duration-300">
+                <i class="fas fa-phone-alt mr-2"></i>Call Now
+            </button>
+            
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-800">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu - FIXED POSITION -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full bg-white shadow-lg z-50 p-6">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-lg mr-3">AW</div>
+                    <div>
+                        <h1 class="text-lg font-bold text-gray-800">Adhyayan Wala</h1>
+                    </div>
+                </div>
+                <button id="close-mobile-menu" class="text-gray-800">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <nav class="flex flex-col space-y-6">
+                <a href="index.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Home</a>
+                <a href="about.html" class="text-orange-500 font-medium py-2 border-b border-gray-100">About</a>
+                <a href="courses.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Courses</a>
+                <a href="why-us.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Why Us</a>
+                <a href="process.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Process</a>
+                <a href="contact.html" class="text-gray-800 hover:text-orange-500 font-medium py-2 border-b border-gray-100">Contact</a>
+            </nav>
+            
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <button class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium transition duration-300 mb-4">
+                    <i class="fas fa-phone-alt mr-2"></i>Call Now
+                </button>
+                <div class="text-center text-sm text-gray-600">
+                    <p>Toll Free: 01169268248</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay -->
+        <div id="overlay" class="overlay"></div>
+    </header>
+
+    <!-- About Us Hero Section -->
+    <section class="hero-bg min-h-[60vh] flex items-center pt-20">
+        <div class="container mx-auto px-4 py-16 text-center text-white" data-aos="fade-up">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">About Adhyayan Wala</h1>
+            <p class="text-xl max-w-2xl mx-auto">Your trusted partner in educational journey since 2013</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Adhyayan Wala Team" class="rounded-lg shadow-lg">
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Our Story</h2>
+                    <p class="text-gray-600 mb-6">Founded in 2013, Adhyayan Wala began with a simple mission: to make quality education accessible to every student in Muzaffarpur and beyond. What started as a small counseling center has now grown into Muzaffarpur's premier education consultancy.</p>
+                    <p class="text-gray-600 mb-8">Over the past decade, we have helped thousands of students secure admissions in prestigious institutions across India, transforming their academic dreams into reality.</p>
+                    
+                    <div class="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-500">
+                        <p class="text-orange-800 font-medium">"Our vision is to create a world where every student has access to quality education and the guidance needed to achieve their full potential."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">Our Mission & Vision</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="bg-white p-8 rounded-xl shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 mx-auto mb-6">
+                        <i class="fas fa-bullseye text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center text-gray-800">Our Mission</h3>
+                    <p class="text-gray-600 text-center mb-6">To provide comprehensive, transparent, and personalized educational counseling that empowers students to make informed decisions about their academic future.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Provide expert guidance for course selection and college admissions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Ensure complete transparency in the admission process</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Build long-term relationships with students and parents</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 mx-auto mb-6">
+                        <i class="fas fa-eye text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center text-gray-800">Our Vision</h3>
+                    <p class="text-gray-600 text-center mb-6">To become the most trusted education consultancy in Eastern India, recognized for our integrity, expertise, and commitment to student success.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Expand our services to cover all major educational hubs in India</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Partner with 500+ top educational institutions by 2025</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Help 10,000+ students achieve their academic dreams</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">Our Values</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">The principles that guide everything we do at Adhyayan Wala</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 mx-auto mb-6">
+                        <i class="fas fa-handshake text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Integrity</h3>
+                    <p class="text-gray-600">We believe in complete transparency and honesty in all our dealings with students and parents.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 mx-auto mb-6">
+                        <i class="fas fa-user-graduate text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Student-Centric</h3>
+                    <p class="text-gray-600">Every decision we make is focused on the best interests and future of our students.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 mx-auto mb-6">
+                        <i class="fas fa-award text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Excellence</h3>
+                    <p class="text-gray-600">We strive for the highest standards in counseling, support, and service delivery.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-20 h-20 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 mx-auto mb-6">
+                        <i class="fas fa-heart text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Commitment</h3>
+                    <p class="text-gray-600">We are dedicated to supporting our students throughout their educational journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">Our Leadership Team</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Meet the experienced professionals dedicated to your educational success</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center">
+                        <i class="fas fa-user text-6xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Rahul Sharma</h3>
+                        <p class="text-orange-500 font-medium mb-4">Founder & CEO</p>
+                        <p class="text-gray-600">With over 15 years of experience in education consultancy, Rahul has helped thousands of students achieve their academic dreams.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center">
+                        <i class="fas fa-user text-6xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Priya Singh</h3>
+                        <p class="text-orange-500 font-medium mb-4">Head of Counseling</p>
+                        <p class="text-gray-600">Priya brings 10+ years of expertise in career counseling and has guided students to top institutions across India.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center">
+                        <i class="fas fa-user text-6xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Amit Kumar</h3>
+                        <p class="text-orange-500 font-medium mb-4">Admission Director</p>
+                        <p class="text-gray-600">Amit specializes in university relations and has established partnerships with 150+ colleges nationwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certification & Recognition -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">Certification & Recognition</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
+            </div>
+            
+            <div class="bg-orange-50 rounded-xl p-8 md:p-12" data-aos="fade-up">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/3 flex justify-center">
+                        <div class="w-48 h-48 rounded-full bg-orange-500 flex items-center justify-center text-white">
+                            <i class="fas fa-award text-6xl"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">ISO 9001:2015 Certified Organization</h3>
+                        <p class="text-gray-600 mb-6">Adhyayan Wala is proud to be an ISO 9001:2015 certified organization, demonstrating our commitment to quality management and continuous improvement in all our processes.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-orange-500 mr-3"></i>
+                                <span class="text-gray-700">Quality Management System</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-orange-500 mr-3"></i>
+                                <span class="text-gray-700">Process Standardization</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-orange-500 mr-3"></i>
+                                <span class="text-gray-700">Continuous Improvement</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-orange-500 mr-3"></i>
+                                <span class="text-gray-700">Customer Satisfaction Focus</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg">
+        <div class="container mx-auto px-4 text-center text-white" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Start Your Educational Journey?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of successful students who have trusted Adhyayan Wala for their admission guidance.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-orange-500 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 transform hover:scale-105">
+                    Get Free Counselling
+                </button>
+                <button class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-orange-500 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 transform hover:scale-105">
+                    Contact Us Today
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - SAME AS HOME PAGE -->
+    <footer class="gradient-bg text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-white font-bold text-xl mr-3">AW</div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Adhyayan Wala</h2>
+                            <p class="text-sm text-orange-100">ISO 9001:2015 Certified Organization</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-lg font-semibold mb-2">Call Us Today</p>
+                    <p class="text-xl font-bold">01169268248</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-orange-300 border-opacity-30 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-orange-100">© 2025 Adhyayan Wala | ISO 9001:2015 Certified Organization</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="index.html" class="text-orange-100 hover:text-white transition duration-300">Home</a>
+                    <a href="about.html" class="text-white transition duration-300">About</a>
+                    <a href="courses.html" class="text-orange-100 hover:text-white transition duration-300">Courses</a>
+                    <a href="contact.html" class="text-orange-100 hover:text-white transition duration-300">Contact</a>
+                    <a href="#" class="text-orange-100 hover:text-white transition duration-300">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/917004736082" class="w-14 h-14 rounded-full bg-green-500 flex items-center justify-center text-white shadow-lg hover:bg-green-600 transition duration-300 floating">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Functionality - FIXED
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const overlay = document.getElementById('overlay');
+        
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMobileMenuFunc() {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        mobileMenuButton.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+        overlay.addEventListener('click', closeMobileMenuFunc);
+        
+        // Close mobile menu when clicking on a menu link
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenuFunc);
+        });
+    </script>
+</body>
+</html>
